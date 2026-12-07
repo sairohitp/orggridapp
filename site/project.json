@@ -1,0 +1,8 @@
+{
+  "repo": "sairohitp/orggridapp",
+  "branch": "main",
+  "title": "OrgGrid App",
+  "description": "CRM to track connects and leads between startups, corporates and VCs, with import, export and filtering.",
+  "accent": "#1971c2",
+  "app": "https://sairohitp.github.io/orggridapp/"
+}
