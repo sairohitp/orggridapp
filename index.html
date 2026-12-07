@@ -28,6 +28,19 @@
           scrollbar-width: none;  /* Firefox */
       }
     </style>
+
+<script>
+    // Prevents Flash of Incorrect Theme (FOIT)
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+    // Set tailwind config to use the 'dark' class for dark mode
+    tailwind.config = {
+        darkMode: 'class',
+    }
+</script>
   <script type="importmap">
 {
   "imports": {
@@ -45,20 +58,9 @@
   }
 }
 </script>
-<script>
-    // Prevents Flash of Incorrect Theme (FOIT)
-    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-    } else {
-        document.documentElement.classList.remove('dark');
-    }
-    // Set tailwind config to use the 'dark' class for dark mode
-    tailwind.config = {
-        darkMode: 'class',
-    }
-</script>
+  <script type="module" crossorigin src="/orggridapp/assets/index-BmndODpV.js"></script>
 </head>
   <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200">
     <div id="root"></div>
-  </body>
+</body>
 </html>
