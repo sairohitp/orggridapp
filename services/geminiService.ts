@@ -2,7 +2,9 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { Connect, Organization, Stakeholder, Status, IndustryInsightsData, Activity, Lead } from '../types';
 
-const ai = new GoogleGenAI({apiKey: process.env.API_KEY!});
+// Created on first use, so the app still renders when no API key is configured.
+let client: GoogleGenAI | undefined;
+const ai = { get models() { return (client ??= new GoogleGenAI({apiKey: process.env.API_KEY!})).models; } };
 
 export const getConnectSummary = async (
     connect: Connect,
